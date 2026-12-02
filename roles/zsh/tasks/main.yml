@@ -51,19 +51,19 @@
     repo: https://github.com/robbyrussell/oh-my-zsh.git
     dest: "{{ zsh_oh_my_zsh_dir }}"
 
+# No `depth` on tag-pinned clones: ansible-core >= 2.21.6 crashes re-running a shallow
+# tag checkout ('NoneType' object has no attribute 'startswith'), ansible/ansible#87881.
 - name: Clone zsh-autosuggestions plugin to oh-my-zsh directory
   ansible.builtin.git:
     repo: https://github.com/zsh-users/zsh-autosuggestions.git
     version: v0.7.1
     dest: "{{ zsh_oh_my_zsh_dir }}/custom/plugins/zsh-autosuggestions"
-    depth: 1
 
 - name: Clone zsh-syntax-highlighting plugin oh-my-zsh directory
   ansible.builtin.git:
     repo: https://github.com/zsh-users/zsh-syntax-highlighting.git
     version: "0.7.1"
     dest: "{{ zsh_oh_my_zsh_dir }}/custom/plugins/zsh-syntax-highlighting"
-    depth: 1
 
 - name: Clone fzf-tab plugin oh-my-zsh directory # noqa latest[git]
   ansible.builtin.git:
